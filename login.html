@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in: Hapag</title>
+  <script>try { var h = document.documentElement, d = JSON.parse(localStorage.getItem('hapag:display') || '{}'); if (d.size === 'large' || d.size === 'xl') h.setAttribute('data-text', d.size); var t = d.theme || 'glass'; h.setAttribute('data-theme', t === 'glass' ? 'glass' : t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); if (localStorage.getItem('hapag:session') && !/[?&]switch\b/.test(location.search)) location.replace('/'); } catch (e) {}</script>
+  <meta name="description" content="Sign in to Hapag to plan a week of Filipino home-cooked meals that fits your budget.">
+  <meta name="theme-color" content="#16213A">
+  <meta property="og:title" content="Hapag: weekly meal planner in pesos">
+  <meta property="og:description" content="Set your weekly food budget and get seven days of ulam with a shopping list priced in pesos.">
+  <meta property="og:image" content="https://hapag-psi.vercel.app/img/hero.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Hapag">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="login">
+    <section class="login-visual">
+      <img src="img/hero.jpg" width="1280" height="960" alt="Bowls of Filipino dishes on a wooden table, seen from above" fetchpriority="high">
+      <div class="login-visual-copy">
+        <h2>A week of ulam that fits your budget.</h2>
+        <p>Plan seven days of home-cooked meals and get a shopping list priced in pesos.</p>
+      </div>
+      <div class="price-sign login-sign">
+        <span class="price-sign-label">Recipes</span>
+        <strong class="price-sign-value num" id="recipe-count">52</strong>
+        <span class="price-sign-sub" id="recipe-count-sub">43 of them Filipino</span>
+      </div>
+      <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_Spread_of_Pinoy_Food.jpg" target="_blank" rel="noopener">Herbertkikoy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-box">
+        <a class="login-brand" href="/login">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><circle cx="16" cy="16" r="12.4" fill="#fff"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#D5DDF2" stroke-width="1.4"/></svg>
+          <span>Hapag</span>
+        </a>
+        <h1>Sign in</h1>
+        <p class="login-sub">Use your Google account to keep your meal plans and shopping lists under your name.</p>
+
+        <div class="google-slot" id="google-slot">
+          <button type="button" class="google-btn" id="google-fallback">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
+        <p class="login-error" id="login-error" role="alert" hidden></p>
+
+        <div class="login-or"><span>or</span></div>
+        <button type="button" class="btn btn-block login-guest" id="guest-btn">Continue as guest</button>
+
+        <p class="login-fine">Hapag only uses your name, email address and profile photo from Google to show who’s signed in. Your plans are saved in this browser, separately for each account.</p>
+      </div>
+      <footer class="login-footer">
+        <button type="button" class="login-display" id="text-size-btn"><span aria-hidden="true">Aa</span> <span id="text-size-label">Text size: Normal</span></button>
+        <a href="/credits">Photo credits</a>
+        <span>Prices are estimates in Philippine pesos.</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
